@@ -113,32 +113,39 @@
 
     <audio id="music" src="music.mp3" loop></audio>
 
-    <script>
-        // Смена фотографий
-        const images = document.querySelectorAll(".background img");
 
-        let currentImage = 0;
+<script>
+    // Смена фотографий
+    const images = document.querySelectorAll(".background img");
 
-        setInterval(() => {
-            images[currentImage].classList.remove("active");
+    let currentImage = 0;
 
-            currentImage++;
+    setInterval(() => {
+        images[currentImage].classList.remove("active");
 
-            if (currentImage >= images.length) {
-                currentImage = 0;
-            }
+        currentImage = (currentImage + 1) % images.length;
 
-            images[currentImage].classList.add("active");
-        }, 5000);
+        images[currentImage].classList.add("active");
+    }, 5000);
 
-        // Запуск музыки
-        const music = document.getElementById("music");
+    // Музыка
+    const music = document.getElementById("music");
 
-        music.volume = 0.5;
-        music.play().catch(() => {
-            console.log("Ожидание разрешения на воспроизведение музыки");
+    music.volume = 0.5;
+
+    function startMusic() {
+        music.play().catch(error => {
+            console.log("Не удалось запустить музыку:", error);
         });
-    </script>
+    }
 
+    // Пробуем запустить автоматически
+    startMusic();
+
+    // Если браузер заблокировал музыку — запускаем после клика
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
+</script>
 </body>
 </html>
+
