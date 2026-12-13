@@ -33,7 +33,7 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 1.5s ease;
+            transition: opacity 2.0s ease;
         }
 
         .background img.active {
@@ -126,7 +126,7 @@
         currentImage = (currentImage + 1) % images.length;
 
         images[currentImage].classList.add("active");
-    }, 5000);
+    }, 15000);
 
     // Музыка
     const music = document.getElementById("music");
